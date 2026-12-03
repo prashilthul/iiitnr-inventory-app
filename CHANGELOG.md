@@ -20,7 +20,7 @@ preserved; grouping the file the same way just makes it easier to read.
 -->
 # Changelog
 
-## Unreleased
+## 1.18.2
 - new: Admins and LAs can reject an approved request, with a reason
 - improved: Stock is reserved as soon as a request is submitted, so the catalog no longer shows items that are already spoken for
 - improved: Retracting or rejecting a request, and any part of a request that is not issued, puts the stock straight back
