@@ -567,7 +567,6 @@ private fun NavSection(
             )
             rows.forEachIndexed { index, row ->
                 ListItem(
-                    headlineContent = { Text(row.label) },
                     leadingContent = {
                         Icon(
                             imageVector = row.icon,
@@ -584,7 +583,9 @@ private fun NavSection(
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier.handCursor().clickable(onClick = row.onClick),
-                )
+                ) {
+                    Text(row.label)
+                }
                 if (index != rows.lastIndex) {
                     HorizontalDivider(
                         modifier = Modifier.padding(start = 56.dp),

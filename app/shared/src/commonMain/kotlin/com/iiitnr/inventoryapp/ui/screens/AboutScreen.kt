@@ -236,7 +236,6 @@ private fun UpdatesCard(
 @Composable
 private fun WhatsNewRow(onClick: () -> Unit) {
     ListItem(
-        headlineContent = { Text("What's new") },
         leadingContent = {
             Icon(
                 imageVector = Icons.Outlined.HistoryEdu,
@@ -253,7 +252,9 @@ private fun WhatsNewRow(onClick: () -> Unit) {
         },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         modifier = Modifier.handCursor().clickable(onClick = onClick),
-    )
+    ) {
+        Text("What's new")
+    }
 }
 
 @Composable
@@ -262,12 +263,6 @@ private fun UpdateAvailableRow(
     onUpdate: () -> Unit,
 ) {
     ListItem(
-        headlineContent = {
-            Text(
-                text = "Update available — v$serverVersion",
-                color = MaterialTheme.colorScheme.primary,
-            )
-        },
         supportingContent = { Text("Tap to update the app") },
         leadingContent = {
             Icon(
@@ -285,7 +280,12 @@ private fun UpdateAvailableRow(
         },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         modifier = Modifier.handCursor().clickable(onClick = onUpdate),
-    )
+    ) {
+        Text(
+            text = "Update available — v$serverVersion",
+            color = MaterialTheme.colorScheme.primary,
+        )
+    }
 }
 
 @Composable
@@ -294,15 +294,6 @@ private fun UpdateCheckRow(
     onCheck: () -> Unit,
 ) {
     ListItem(
-        headlineContent = {
-            Text(
-                when (state) {
-                    UpdateCheck.UpToDate -> "You're on the latest version"
-                    UpdateCheck.Checking -> "Checking for updates…"
-                    else -> "Check for update"
-                },
-            )
-        },
         leadingContent = {
             Icon(
                 imageVector = Icons.Outlined.Refresh,
@@ -320,7 +311,15 @@ private fun UpdateCheckRow(
             Modifier
                 .handCursor()
                 .clickable(onClick = onCheck, enabled = state !is UpdateCheck.Checking),
-    )
+    ) {
+        Text(
+            when (state) {
+                UpdateCheck.UpToDate -> "You're on the latest version"
+                UpdateCheck.Checking -> "Checking for updates…"
+                else -> "Check for update"
+            },
+        )
+    }
 }
 
 @Composable
@@ -498,7 +497,6 @@ private fun AboutNavRow(
     onClick: () -> Unit,
 ) {
     ListItem(
-        headlineContent = { Text(label) },
         supportingContent = { Text(supporting) },
         leadingContent = {
             Icon(
@@ -516,7 +514,9 @@ private fun AboutNavRow(
         },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         modifier = Modifier.handCursor().clickable(onClick = onClick),
-    )
+    ) {
+        Text(label)
+    }
 }
 
 private fun mailtoFeedbackUrl(

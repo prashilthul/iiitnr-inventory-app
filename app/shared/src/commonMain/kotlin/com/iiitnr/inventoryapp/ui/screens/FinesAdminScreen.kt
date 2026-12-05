@@ -163,7 +163,6 @@ private fun PaymentVerificationsEntry(onClick: () -> Unit) {
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         ) {
             ListItem(
-                headlineContent = { Text("Payment Verifications") },
                 leadingContent = {
                     Icon(
                         imageVector = Icons.Default.Verified,
@@ -179,7 +178,9 @@ private fun PaymentVerificationsEntry(onClick: () -> Unit) {
                     )
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            )
+            ) {
+                Text("Payment Verifications")
+            }
         }
     }
 }
