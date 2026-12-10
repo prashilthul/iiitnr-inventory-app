@@ -20,7 +20,7 @@ preserved; grouping the file the same way just makes it easier to read.
 -->
 # Changelog
 
-## Unreleased
+## 1.19.0
 - new: When you already have a pending request, submitting a new one offers to merge the items into it instead of creating a separate request
 - new: New notifications also show up in your device's own notification centre on Android, iOS and desktop while the app is running
 - new: When an update is available it also shows up in your device's notification centre, and tapping it opens the download link
