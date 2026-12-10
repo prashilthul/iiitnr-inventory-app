@@ -66,7 +66,7 @@ class FinesViewModel(
             try {
                 val token = tokenManager.token.first()
                 if (token != null) {
-                    val response = requestApiService.getRequests(token)
+                    val response = requestApiService.getRequests(token, mine = true)
                     val all = response.requests
                     fines = all.filter(::isPayableFine)
                     accruingFines = all.filter(::isAccruingFine)

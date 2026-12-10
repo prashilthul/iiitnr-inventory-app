@@ -28,11 +28,12 @@ preserved; grouping the file the same way just makes it easier to read.
 - new: Cancel a cash payment request yourself before handing the money over, or switch it to UPI instead
 - improved: Notification texts read more naturally — plain project names and clear next steps instead of status codes like (ISSUED)
 - improved: Payment decision notices now read as one plain sentence that spells out the reason
- - improved: A request can only hold items from one lab, so items from several labs need separate requests
+- improved: A request can only hold items from one lab, so items from several labs need separate requests
 - improved: Lab assistants now manage only their own lab's components, requests and fines; admins still see and act on every lab
 - new: Lab assistants get a "My Labs" filter on components and a "Mine" filter on requests, and keep student powers on their own requests in any lab
 - improved: When someone requests the lab assistant role, the review email now names the lab they asked for
 - ui: Ended request badges now show what is still outstanding at a glance: Expired, Fine Due or Settled
+- fix: Your Fines screen now shows only your own fines, including ones on requests from another lab, and no longer lists other students' fines for admins and lab assistants
 
 ## 1.18.2
 - new: Admins and LAs can reject an approved request, with a reason

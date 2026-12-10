@@ -213,6 +213,22 @@ class FinesViewModelTest {
         assertNotNull(viewModel.errorMessage)
     }
 
+    @Test
+    fun loadFetchesOnlyTheUsersOwnRequests() {
+        val requestApi = RecordingRequestApi()
+        val viewModel =
+            FinesViewModel(
+                tokenManager = FakeTokenManager(),
+                requestApiService = requestApi,
+                paymentApi = FakePaymentApi(),
+                loadOnStart = false,
+            )
+
+        viewModel.load()
+
+        assertEquals(listOf(true), requestApi.mineFlags)
+    }
+
     private fun payment(status: PaymentStatus) =
         Payment(
             id = "pay-1",
@@ -231,6 +247,19 @@ class FinesViewModelTest {
 
         override suspend fun clearToken() {
             _token.value = null
+        }
+    }
+
+    private class RecordingRequestApi : RequestApiService(HttpClient {}, "http://localhost") {
+        val mineFlags = mutableListOf<Boolean>()
+
+        override suspend fun getRequests(
+            token: String,
+            status: String?,
+            mine: Boolean,
+        ): RequestsResponse {
+            mineFlags += mine
+            return RequestsResponse(emptyList())
         }
     }
 
